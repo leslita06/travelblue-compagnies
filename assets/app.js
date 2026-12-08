@@ -33,7 +33,7 @@
   var NF = new Intl.NumberFormat('fr-FR');
   function F(n) { return NF.format(Math.round(n)).replace(/\u202f/g, '\u00a0'); }
   function FC(n) { return F(n) + '\u00a0FCFA'; }
-  function M(n, d) { return (n / 1e6).toFixed(d == null ? 1 : d).replace('.', ',') + '\u00a0M'; }
+  function M(n, d) { d = d == null ? 1 : d; return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n / 1e6).replace(/\u202f/g, '\u00a0') + '\u00a0M'; }
   function days(s) { return Math.round((TODAY - new Date(s + 'T07:00:00')) / 864e5); }
   function dfr(s) { var p = s.split('-'); return p[2] + '/' + p[1]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -47,7 +47,7 @@
   var st = { c: '', m: '', s: '' };
   var fc = $('f-c'), fm = $('f-m'), fs = $('f-s');
   fc.innerHTML = '<option value="">Toutes les compagnies</option>' + Object.keys(AIR).map(function (k) { return '<option value="' + k + '">' + esc(AIR[k].nom) + '</option>'; }).join('');
-  fm.innerHTML = '<option value="">Octobre à décembre</option>' + D.mois.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('');
+  fm.innerHTML = '<option value="">Tous les mois</option>' + D.mois.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('');
   (function () {
     var q = new URLSearchParams(location.search);
     if (AIR[q.get('compagnie')]) st.c = q.get('compagnie');
@@ -78,7 +78,7 @@
   Chart.defaults.plugins.tooltip.backgroundColor = '#1d3a56';
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.maintainAspectRatio = false;
-  Chart.defaults.animation = { duration: 350 };
+  Chart.defaults.animation = false;
   var CH = {};
   function chart(id, cfg) { if (CH[id]) CH[id].destroy(); CH[id] = new Chart($(id), cfg); }
   var grid = { color: '#edf1f6' };
@@ -278,7 +278,7 @@
       var t = o.target || o.real, pr = Math.min(100, o.real / t * 100), pj = Math.min(100 - pr, o.proj / t * 100);
       var pal = o.cur == null ? 'aucun palier atteint' : 'palier ' + (o.cur + 1) + ' atteint (' + String(o.rate).replace('.', ',') + ' %)';
       return '<div class="row obj-row">' + airCell(o.k, pal) +
-        cell('Réalisé / palier suivant', '<div><b>' + M(o.real) + '</b> <span class="s">sur ' + (o.nxt == null ? M(o.real) + ', plus de palier' : M(o.target, 0) + ' · palier ' + (o.nxt + 1) + ' à ' + String(D.inc[o.k].paliers[o.nxt][1]).replace('.', ',') + ' %') + '</span></div><div class="bar"><span style="width:' + pr.toFixed(1) + '%"></span>' + (o.live ? '<span class="p" style="left:' + pr.toFixed(1) + '%;width:' + pj.toFixed(1) + '%"></span>' : '') + '</div>', 'wide') +
+        cell('Réalisé / palier suivant', '<div><b>' + M(o.real) + '</b> <span class="s">' + (o.nxt == null ? '' : 'sur ') + (o.nxt == null ? 'palier maximal atteint' : M(o.target, 0) + ' · palier ' + (o.nxt + 1) + ' à ' + String(D.inc[o.k].paliers[o.nxt][1]).replace('.', ',') + ' %') + '</span></div><div class="bar"><span style="width:' + pr.toFixed(1) + '%"></span>' + (o.live ? '<span class="p" style="left:' + pr.toFixed(1) + '%;width:' + pj.toFixed(1) + '%"></span>' : '') + '</div>', 'wide') +
         cell('Il manque', o.nxt == null ? '<span class="s">rien</span>' : '<div class="amt">' + M(o.manque) + '</div>' + (o.live ? '<div class="s">' + (o.apres > 0 ? M(o.apres) + ' après projection' : 'couvert par la projection') + '</div>' : '')) +
         cell('Recommandation', '<span class="tag ' + ET[o.etat][1] + '">' + ET[o.etat][0] + '</span>' + (o.etat === 'pousser' ? '<div class="s" style="margin-top:4px">≈ ' + o.billets + ' billets à orienter · prime ' + FC(o.gain) + '</div>' : ''), 'wide') + '</div>';
     }).join('');
