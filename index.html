@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Blue · Compagnies aériennes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3a56">
+<link rel="icon" href="assets/symbole-navy.png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<aside class="side">
+  <img class="side-logo" src="assets/logo-blanc.png" alt="Travel Blue">
+  <nav class="side-nav" id="nav">
+    <a href="#vue" class="on" data-ic="home">Vue d'ensemble</a>
+    <a href="#agent" data-ic="mail">Lecture du matin</a>
+    <a href="#bsp" data-ic="scale">Rapprochement BSP</a>
+    <a href="#remb" data-ic="refund">Remboursements</a>
+    <a href="#adm" data-ic="file">Notes de débit (ADM)</a>
+    <a href="#horaires" data-ic="clock">Horaires et annulations</a>
+    <a href="#objectifs" data-ic="target">Objectifs et primes</a>
+  </nav>
+  <div class="side-foot"><span class="dot"></span><div><b>Lecture des mails faite</b><br>ce matin à 6 h 30</div></div>
+</aside>
+
+<header class="mtop">
+  <img src="assets/logo-blanc.png" alt="Travel Blue">
+  <span>Compagnies aériennes</span>
+</header>
+
+<main class="main">
+  <section class="head" id="vue">
+    <div>
+      <div class="eyebrow">Billetterie · relations compagnies</div>
+      <h1>Compagnies aériennes</h1>
+      <p class="sub">Situation au <b id="maj"></b>. Tout ce que les compagnies vous doivent, ce que vous leur devez, et ce qui attend une décision ce matin.</p>
+    </div>
+  </section>
+
+  <div class="filters" id="filters">
+    <label><span>Compagnie</span><select id="f-c"></select></label>
+    <label><span>Mois</span><select id="f-m"></select></label>
+    <label><span>Statut</span><select id="f-s"><option value="">Tous les statuts</option><option>À traiter</option><option>En cours</option><option>Réglé</option></select></label>
+    <button class="reset" id="f-r" type="button">Effacer</button>
+    <div class="fcount" id="f-n"></div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card agent" id="agent">
+    <div class="sec-h">
+      <div><h2><i data-ic="mail"></i>Lecture du matin des mails compagnies</h2><p class="muted" id="ag-sub"></p></div>
+    </div>
+    <div class="ag-steps" id="ag-steps"></div>
+    <div class="mails" id="mails"></div>
+  </section>
+
+  <section class="card" id="bsp">
+    <div class="sec-h">
+      <div><h2><i data-ic="scale"></i>Rapprochement BSP par quinzaine</h2><p class="muted">Billets émis par l'agence face au relevé BSP. Chaque écart est signalé avec l'action à mener avant le paiement.</p></div>
+      <div class="pill-row" id="bsp-tot"></div>
+    </div>
+    <div class="grid-c">
+      <div class="chart"><canvas id="c-bsp"></canvas></div>
+      <div class="chart"><canvas id="c-bsp2"></canvas></div>
+    </div>
+    <h3 class="tt">Écarts relevés <span class="muted" id="ec-n"></span></h3>
+    <div class="list" id="ec-list"></div>
+  </section>
+
+  <section class="card" id="remb">
+    <div class="sec-h">
+      <div><h2><i data-ic="refund"></i>Remboursements et avoirs en attente</h2><p class="muted">Ce que les compagnies doivent encore à l'agence, par ancienneté. Une relance est prête pour chaque dossier en attente.</p></div>
+      <div class="pill-row" id="rb-tot"></div>
+    </div>
+    <div class="grid-c one"><div class="chart sm"><canvas id="c-rb"></canvas></div></div>
+    <div class="list" id="rb-list"></div>
+  </section>
+
+  <section class="card" id="adm">
+    <div class="sec-h">
+      <div><h2><i data-ic="file"></i>Notes de débit des compagnies (ADM)</h2><p class="muted">15 jours pour contester une note avant qu'elle ne soit prélevée au BSP. L'argumentaire est préparé à partir de l'historique de la réservation.</p></div>
+      <div class="pill-row" id="adm-tot"></div>
+    </div>
+    <div class="grid-c">
+      <div class="chart"><canvas id="c-adm"></canvas></div>
+      <div class="deadlines" id="adm-dl"></div>
+    </div>
+    <div class="list" id="adm-list"></div>
+  </section>
+
+  <section class="card" id="horaires">
+    <div class="sec-h">
+      <div><h2><i data-ic="clock"></i>Changements d'horaires et annulations</h2><p class="muted">Notifiés par les compagnies, rapprochés des voyageurs touchés, avec une solution et un message prêt pour le client.</p></div>
+      <div class="pill-row" id="ho-tot"></div>
+    </div>
+    <div class="grid-c one"><div class="chart sm"><canvas id="c-ho"></canvas></div></div>
+    <div class="list" id="ho-list"></div>
+  </section>
+
+  <section class="card" id="objectifs">
+    <div class="sec-h">
+      <div><h2><i data-ic="target"></i>Objectifs de volume et primes 2026</h2><p class="muted" id="obj-sub"></p></div>
+      <div class="pill-row" id="obj-tot"></div>
+    </div>
+    <div class="grid-c">
+      <div class="chart tall"><canvas id="c-obj"></canvas></div>
+      <div class="reco" id="reco"></div>
+    </div>
+    <div class="list" id="obj-list"></div>
+  </section>
+
+  <footer class="foot">
+    <img src="assets/symbole-navy.png" alt=""><span>Travel Blue · Voyager ensemble · montants en FCFA TTC, euros convertis à 655,957</span>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-t">
+    <div class="mhead"><div><div class="eyebrow" id="m-k"></div><h3 id="m-t"></h3></div><button class="x" id="m-x" type="button" aria-label="Fermer"><i data-ic="x"></i></button></div>
+    <pre class="mtext" id="m-b"></pre>
+    <div class="mfoot"><span class="muted" id="m-n">Rien ne part sans votre validation.</span><button class="btn" id="m-c" type="button"><i data-ic="copy"></i>Copier le texte</button></div>
+  </div>
+</div>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
